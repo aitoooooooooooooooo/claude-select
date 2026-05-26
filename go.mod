@@ -1,4 +1,4 @@
-module github.com/aitoooooooooooooooo/cc
+module github.com/aitoooooooooooooooo/claude-select
 
 go 1.25.1
 
