@@ -1,0 +1,10 @@
+# Go 编译产物
+*.exe
+*.out
+
+# IDE 配置
+.idea/
+.vscode/
+
+# APM 工作目录
+.apm/
