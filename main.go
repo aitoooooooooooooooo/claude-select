@@ -9,6 +9,13 @@ import (
 	"strings"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
+)
+
+// 选中行：醒目前景色 + 加粗；未选中行保持默认
+var (
+	selectedStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("205")).Bold(true)
+	normalStyle   = lipgloss.NewStyle()
 )
 
 // discoverSettings 读取 ~/.claude/ 目录，返回所有 settings.*.json 文件的完整路径
@@ -85,10 +92,12 @@ func (m model) View() string {
 	for i, file := range m.files {
 		name := filepath.Base(file)
 		cursor := "  "
+		style := normalStyle
 		if i == m.cursor {
 			cursor = "> "
+			style = selectedStyle
 		}
-		fmt.Fprintf(&b, "%s%s\n", cursor, name)
+		fmt.Fprintf(&b, "%s\n", style.Render(cursor+name))
 	}
 
 	b.WriteString("\n(↑/↓ 导航，Enter 确认，q 退出)\n")
